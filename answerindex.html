@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Answer</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at center, #211820 0%, #0d0a0e 50%, #030305 100%);
+    color: white;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+/* =========================
+   RAIN
+========================= */
+
+.rain {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.raindrop {
+    position: absolute;
+    top: -50px;
+    width: 2px;
+    height: 35px;
+    background: linear-gradient(
+        transparent,
+        rgba(180, 200, 220, 0.45)
+    );
+    animation: rainFall linear infinite;
+}
+
+@keyframes rainFall {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.6;
+    }
+
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+
+/* =========================
+   FLOATING BROKEN HEARTS
+========================= */
+
+.hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.heart {
+    position: absolute;
+    bottom: -80px;
+    font-size: 28px;
+    opacity: 0.65;
+    animation: floatHeart linear infinite;
+    filter: drop-shadow(0 0 8px rgba(255, 70, 90, 0.25));
+}
+
+@keyframes floatHeart {
+
+    0% {
+        transform:
+            translateY(0)
+            rotate(0deg)
+            scale(0.8);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.65;
+    }
+
+    50% {
+        transform:
+            translateY(-50vh)
+            rotate(15deg)
+            scale(1);
+    }
+
+    100% {
+        transform:
+            translateY(-115vh)
+            rotate(-20deg)
+            scale(0.7);
+        opacity: 0;
+    }
+}
+
+/* =========================
+   FIRST SCREEN
+========================= */
+
+.intro {
+    position: relative;
+    z-index: 5;
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 25px;
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+}
+
+.intro.hidden {
+    opacity: 0;
+    transform: scale(1.08);
+    pointer-events: none;
+}
+
+.intro-small {
+    color: #8d858d;
+    font-size: 13px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+}
+
+.intro h1 {
+    font-size: clamp(30px, 6vw, 52px);
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.intro p {
+    color: #9e969f;
+    font-size: 17px;
+    margin-bottom: 40px;
+}
+
+/* =========================
+   REVEAL BUTTON
+========================= */
+
+.reveal-button {
+    position: relative;
+
+    padding: 20px 38px;
+
+    background: rgba(255,255,255,0.035);
+
+    border: 1px solid rgba(255,255,255,0.16);
+
+    border-radius: 50px;
+
+    color: #eee;
+
+    font-family: Georgia, serif;
+    font-size: 16px;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease;
+
+    box-shadow:
+        0 10px 35px rgba(0,0,0,0.45);
+}
+
+.reveal-button:hover {
+    transform: translateY(-4px);
+
+    background: rgba(255,255,255,0.07);
+
+    border-color: rgba(255,255,255,0.3);
+}
+
+.reveal-button:active {
+    transform: scale(0.96);
+}
+
+/* =========================
+   ANSWER SCREEN
+========================= */
+
+.answer {
+    position: fixed;
+    inset: 0;
+
+    z-index: 10;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+
+    text-align: center;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: scale(0.85);
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s ease,
+        visibility 1.2s;
+}
+
+.answer.show {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+.answer-box {
+    max-width: 760px;
+
+    padding: 45px 35px;
+
+    background:
+        rgba(8, 7, 9, 0.78);
+
+    border:
+
+        1px solid rgba(255,255,255,0.08);
+
+    border-radius: 28px;
+
+    backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 25px 90px rgba(0,0,0,0.8);
+
+    animation: answerAppear 1.5s ease;
+}
+
+@keyframes answerAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   BIG SORRY BUT NO
+========================= */
+
+.big-answer {
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: clamp(55px, 13vw, 130px);
+
+    font-weight: 900;
+
+    line-height: 0.95;
+
+    letter-spacing: -4px;
+
+    color: #f0ecef;
+
+    text-shadow:
+        0 0 15px rgba(255,255,255,0.08),
+        0 0 40px rgba(255,60,80,0.08);
+
+    margin-bottom: 35px;
+
+    animation:
+        answerPulse 3s infinite ease-in-out;
+}
+
+@keyframes answerPulse {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.025);
+    }
+}
+
+.message {
+    color: #c3bdc4;
+
+    font-size: 19px;
+
+    line-height: 1.9;
+
+    max-width: 620px;
+
+    margin: auto;
+}
+
+.message strong {
+    color: #eee8ed;
+    font-weight: normal;
+}
+
+.divider {
+    width: 80px;
+    height: 1px;
+
+    background: #5d565e;
+
+    margin: 30px auto;
+}
+
+.bottom-message {
+    color: #888189;
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+    font-style: italic;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .answer-box {
+        padding: 40px 22px;
+    }
+
+    .big-answer {
+        letter-spacing: -2px;
+    }
+
+    .message {
+        font-size: 17px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- RAIN -->
+
+<div class="rain">
+
+    <span class="raindrop" style="left:2%; animation-duration:1.4s;"></span>
+    <span class="raindrop" style="left:8%; animation-duration:1.9s; animation-delay:.3s;"></span>
+    <span class="raindrop" style="left:14%; animation-duration:1.2s; animation-delay:.8s;"></span>
+    <span class="raindrop" style="left:20%; animation-duration:1.7s; animation-delay:.2s;"></span>
+    <span class="raindrop" style="left:27%; animation-duration:1.5s; animation-delay:.6s;"></span>
+    <span class="raindrop" style="left:34%; animation-duration:2s; animation-delay:.4s;"></span>
+    <span class="raindrop" style="left:41%; animation-duration:1.3s; animation-delay:.9s;"></span>
+    <span class="raindrop" style="left:48%; animation-duration:1.8s; animation-delay:.1s;"></span>
+    <span class="raindrop" style="left:55%; animation-duration:1.4s; animation-delay:.5s;"></span>
+    <span class="raindrop" style="left:62%; animation-duration:1.9s; animation-delay:.7s;"></span>
+    <span class="raindrop" style="left:69%; animation-duration:1.3s; animation-delay:.2s;"></span>
+    <span class="raindrop" style="left:76%; animation-duration:1.6s; animation-delay:.8s;"></span>
+    <span class="raindrop" style="left:83%; animation-duration:1.4s; animation-delay:.3s;"></span>
+    <span class="raindrop" style="left:90%; animation-duration:1.8s; animation-delay:.6s;"></span>
+    <span class="raindrop" style="left:97%; animation-duration:1.2s; animation-delay:.9s;"></span>
+
+</div>
+
+<!-- FLOATING BROKEN HEARTS -->
+
+<div class="hearts">
+
+    <span class="heart" style="left:5%; animation-duration:8s;">💔</span>
+    <span class="heart" style="left:15%; animation-duration:11s; animation-delay:2s;">💔</span>
+    <span class="heart" style="left:27%; animation-duration:9s; animation-delay:4s;">💔</span>
+    <span class="heart" style="left:40%; animation-duration:12s; animation-delay:1s;">💔</span>
+    <span class="heart" style="left:53%; animation-duration:10s; animation-delay:5s;">💔</span>
+    <span class="heart" style="left:66%; animation-duration:9s; animation-delay:3s;">💔</span>
+    <span class="heart" style="left:78%; animation-duration:12s; animation-delay:6s;">💔</span>
+    <span class="heart" style="left:91%; animation-duration:10s; animation-delay:2s;">💔</span>
+
+</div>
+
+
+<!-- FIRST SCREEN -->
+
+<section class="intro" id="intro">
+
+    <div class="intro-small">
+        before you read this...
+    </div>
+
+    <h1>There is something I want you to know.</h1>
+
+    <p>
+        Click below to reveal my answer.
+    </p>
+
+    <button class="reveal-button" onclick="revealAnswer()">
+        Click this to reveal my answer
+    </button>
+
+</section>
+
+
+<!-- ANSWER -->
+
+<section class="answer" id="answer">
+
+    <div class="answer-box">
+
+        <div class="big-answer">
+            SORRY,<br>
+            BUT NO.
+        </div>
+
+        <div class="message">
+
+            I don't accept your sorry.
+
+            <br><br>
+
+            What you did was
+            <strong>so disrespectful to me as your partner.</strong>
+
+            <br><br>
+
+            I'm hurt, disappointed, and I need you to understand
+            that saying sorry doesn't simply erase what happened.
+
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="bottom-message">
+
+            I deserved respect from you.<br>
+            And right now, I need you to understand why I'm hurt.
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+function revealAnswer() {
+
+    const intro = document.getElementById("intro");
+    const answer = document.getElementById("answer");
+
+    intro.classList.add("hidden");
+
+    setTimeout(() => {
+
+        answer.classList.add("show");
+
+    }, 500);
+
+}
+
+</script>
+
+</body>
+</html>
